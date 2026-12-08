@@ -272,7 +272,13 @@ function evgInit(RULER,OPT){OPT=OPT||{};
     var pg=A.querySelector('.pg'),S=100,trk=-.06,lh=.9;
     var ml=cssN('--ml'),mr=cssN('--mr'),g=cssN('--gut'),n=phone()?4:12,cw=(pg.clientWidth-ml-mr-g*(n-1))/n,span=phone()?4:8,target=span*cw+(span-1)*g;
     cv.font='400 '+S+'px Geist, sans-serif';
-    function ink(t){var m=cv.measureText(t);return {lb:-m.actualBoundingBoxLeft,rb:m.width-m.actualBoundingBoxRight,w:m.width+trk*S*(t.length-1)}}
+    // side bearings read from pixels, not from measureText: Safari reports the ink box unreliably, and the name must sit on the grid line
+    function scan(ch){var key=ch+cv.font;if(scan.c[key])return scan.c[key];var c=document.createElement('canvas'),x=c.getContext('2d'),P=40;c.width=S*2+P*2;c.height=S*2;
+      x.font=cv.font;x.fillStyle='#000';x.textBaseline='alphabetic';x.fillText(ch,P,S*1.4);var d=x.getImageData(0,0,c.width,c.height).data,L=c.width,Rr=-1;
+      for(var j=0;j<c.height;j++)for(var i=0;i<c.width;i++)if(d[(j*c.width+i)*4+3]>40){if(i<L)L=i;if(i>Rr)Rr=i}
+      var adv=x.measureText(ch).width;return scan.c[key]=Rr<0?{l:0,r:0}:{l:L-P,r:adv-(Rr+1-P)}}
+    scan.c=scan.c||{};
+    function ink(t){var m=cv.measureText(t),a=scan(t[0]),z=scan(t[t.length-1]);return {lb:a.l,rb:z.r,w:m.width+trk*S*(t.length-1)}}
     var e=ink('Evangulov'),r=ink('Roman'),inkW=e.w-e.lb-e.rb;
     var fm=cv.measureText('Evangulov'),asc=fm.fontBoundingBoxAscent||S*.95,des=fm.fontBoundingBoxDescent||S*.25,capH=cv.measureText('R').actualBoundingBoxAscent||S*.71;
     var gapBelow=phone()?48:56,Hs=stage.getBoundingClientRect().height,top=parseFloat(getComputedStyle(A.querySelector('.body')).paddingTop)||0,ftH=A.querySelector('.ft').offsetHeight;
