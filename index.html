@@ -20,10 +20,10 @@
 <meta name="twitter:description" content="Roman Evangulov, product and design lead. 10+ years launching MVPs, scaling products, and leading teams.">
 <meta name="twitter:image" content="https://evangulov.com/og.png">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "name": "Roman Evangulov", "alternateName": "Роман Евангулов", "jobTitle": "Product and design lead", "url": "https://evangulov.com/", "image": "https://evangulov.com/assets/roman.jpg", "sameAs": ["https://t.me/evangulov", "https://linkedin.com/in/evangulov"]}</script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&amp;family=Geist+Mono:wght@400;500&amp;display=swap"><style>:root{--photo:url("/assets/roman.jpg")}
-:root{--ink:#0A0A0A;--paper:#F2F2EC;--cur:#C8FF00;--con:#0A0A0A;--bg:#0A0A0A;
+:root{--rowh:60px;--sw:30px;--sg:4px;--lh:46px;--rbh:120px;--ink:#0A0A0A;--paper:#F2F2EC;--cur:#C8FF00;--con:#0A0A0A;--bg:#0A0A0A;
   --ml:56px;--mr:56px;--gut:24px;--cols:12;--bar:64px;--peek:44px;--ns:160px;--safe:env(safe-area-inset-bottom,0px);
   --sans:"Geist",ui-sans-serif,-apple-system,"Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,monospace}
-@media(max-width:760px){:root{--ml:20px;--mr:20px;--gut:16px;--cols:4;--bar:56px;--peek:48px}}
+@media(max-width:760px){:root{--rowh:60px;--sw:28px;--sg:3px;--lh:42px;--rbh:168px;--ml:20px;--mr:20px;--gut:16px;--cols:4;--bar:56px;--peek:48px}}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg)}
 body{font-family:var(--sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow:hidden;overscroll-behavior:none}
@@ -63,48 +63,62 @@ button:hover .u,button:focus-visible .u{background-size:100% 1px}
 @keyframes roll{0%{transform:translateY(100%);opacity:0}100%{transform:none;opacity:1}}
 .chev{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.75}
 .rl-on .c-pal{opacity:0;visibility:hidden;transform:translateY(-6px)}
+.c-pal,.rb-title{grid-row:1}
 
-/* Pantone row in the bar */
-.rl{grid-column:4/13;grid-row:1;align-self:center;position:relative;height:44px;display:flex;align-items:center;gap:8px;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s}
-.rl-on .rl{visibility:visible;opacity:1;transition:opacity .25s}
-.rl-track{position:relative;flex:1 1 auto;height:44px;cursor:grab;touch-action:none}
+/* Pantone panel: the bar becomes the control row, the colours get a full-width row of their own */
+.rb-title{grid-column:4/12;margin:0;font-family:var(--mono);font-size:12px;letter-spacing:.01em;color:var(--mute);visibility:hidden;opacity:0;transform:translateY(4px);transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1),visibility 0s .25s;overflow:hidden;text-overflow:ellipsis}
+.rl-on .rb-title{visibility:visible;opacity:1;transform:none;transition:opacity .3s .08s,transform .4s .08s cubic-bezier(.2,.8,.2,1)}
+.rb-x{grid-column:12/13;justify-self:end;width:44px;height:44px;position:relative;margin-right:-12px;visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s}
+.rl-on .rb-x{visibility:visible;opacity:1;transition:opacity .25s}
+.rb-x i{position:absolute;left:50%;top:50%;width:14px;height:1.5px;margin:-.75px 0 0 -7px;background:currentColor;transform:rotate(45deg);transition:transform .3s cubic-bezier(.2,.8,.2,1)}.rb-x i+i{transform:rotate(-45deg)}
+.rb-x:hover i{transform:rotate(135deg)}.rb-x:hover i+i{transform:rotate(45deg)}
+
+.rb{flex:none;height:0;overflow:hidden;margin:0 calc(-1 * var(--mr)) 0 calc(-1 * var(--ml));padding:0 var(--mr) 0 var(--ml);visibility:hidden;transition:height .45s cubic-bezier(.2,.8,.2,1),visibility 0s .45s}
+.rl-on .rb{height:var(--rbh);visibility:visible;transition:height .45s cubic-bezier(.2,.8,.2,1)}
+.rb-title-m{display:none}
+.rb-win{position:relative;height:var(--rowh);overflow:visible;margin-top:8px}
+.rb-win.more-l{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px);mask-image:linear-gradient(90deg,transparent 0,#000 28px)}
+.rb-win.more-r{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent 100%)}
+.rb-win.more-l.more-r{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 28px,#000 calc(100% - 28px),transparent 100%)}
+.rl-track{position:absolute;left:0;top:0;height:100%;width:var(--tw,100%);transform:translate3d(calc(-1 * var(--off,0px)),0,0);cursor:grab;touch-action:none}
 .rl-track:active{cursor:grabbing}
 .rl-track:focus-visible{outline:none}
-.rl-track:focus-visible .rl-lens{outline:1.5px solid var(--paper);outline-offset:3px}
-.rl-row{position:absolute;left:0;right:0;top:50%;height:20px;margin-top:-10px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px}
-.rl-row i{display:block;border-radius:4px;background:var(--c)}
+.rl-track:focus-visible .rl-lens{outline:1.5px solid var(--paper);outline-offset:4px}
+.rl-row{position:absolute;left:var(--pad,0px);right:var(--pad,0px);top:50%;height:var(--sw);margin-top:calc(var(--sw) / -2);display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:var(--sg)}
+.rl-row i{display:block;border-radius:var(--sr,6px);background:var(--c)}
 .rl-row i.dk{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--paper) 34%,transparent)}
-.rl>.rl-track>.rl-row i{transform:scale(.3);opacity:0;transition:transform .45s cubic-bezier(.2,1,.3,1),opacity .2s;transition-delay:calc(var(--o,0) * 10ms)}
-.rl-on .rl>.rl-track>.rl-row i{transform:none;opacity:1}
-/* the lens: almost clear in the middle, a thin rim, a narrow highlight; the row inside is magnified and warped at the edge */
-.rl-lens{position:absolute;top:50%;left:0;width:var(--lw,64px);height:36px;margin-top:-18px;border-radius:18px;overflow:hidden;pointer-events:none;
-  transform:translate3d(var(--lx,0px),var(--lift,0px),0) scale(var(--ls,1));transition:transform .14s cubic-bezier(.2,.8,.2,1);
+.rb .rl-track>.rl-row i{transform:scaleY(.2);opacity:0;transition:transform .5s cubic-bezier(.2,1,.3,1),opacity .25s;transition-delay:calc(var(--o,0) * 12ms)}
+.rl-on .rb .rl-track>.rl-row i{transform:none;opacity:1}
+/* the glass: almost clear in the middle, a thin rim, a narrow highlight; drawn on a canvas column by column */
+.rl-lens{position:absolute;top:50%;left:0;width:var(--lw,96px);height:var(--lh);margin-top:calc(var(--lh) / -2);border-radius:calc(var(--lh) / 2);overflow:hidden;pointer-events:none;
+  transform:translate3d(var(--lx,0px),var(--lift,0px),0) scale(var(--ls,1));transition:transform .14s cubic-bezier(.2,.8,.2,1),opacity .3s;
   box-shadow:0 8px 20px rgba(0,0,0,.28),0 1px 2px rgba(0,0,0,.25)}
-.rl-lens.snap{transition:transform .14s cubic-bezier(.2,.8,.2,1)}
 .grab .rl-lens{--ls:1.06;--lift:-2.5px;transition:none}
+.house .rl-lens{opacity:.92}
 .rl-glass{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background:var(--bg)}
 .rl-glass canvas{position:absolute;left:0;top:0;display:block}
 .rl-lens::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   background:linear-gradient(180deg,rgba(255,255,255,.2) 0,rgba(255,255,255,.04) 34%,rgba(255,255,255,0) 60%,rgba(255,255,255,.07) 100%);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.26),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 1px rgba(0,0,0,.3),inset 0 0 6px rgba(255,255,255,.1)}
-.rl-x{flex:none;width:44px;height:44px;position:relative;margin-right:-12px}
-.rl-x i{position:absolute;left:50%;top:50%;width:14px;height:1.5px;margin:-.75px 0 0 -7px;background:currentColor;transform:rotate(45deg)}.rl-x i+i{transform:rotate(-45deg)}
-.rl-x:hover i{opacity:.7}
-/* caption under the bar: fixed place, never under the finger */
-.rl-cap{position:absolute;z-index:4;top:calc(var(--bar) + 8px);left:var(--ml);right:var(--mr);display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gut);align-items:center;visibility:hidden;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .3s,visibility 0s .25s}
-.rl-on .rl-cap{visibility:visible;opacity:1;transform:none;transition:opacity .25s,transform .3s}
-.rl-cap .rl-step:first-child{grid-column:4/5;justify-self:start}
-.rl-cap .rl-lab{grid-column:5/11;justify-self:start}
-.rl-cap .rl-step:last-child{grid-column:11/13;justify-self:end}
+
+/* caption row: always in the same place under the ribbon */
+.rb-cap{display:flex;align-items:center;gap:24px;height:44px;margin-top:8px}
+.rb-lab{flex:1 1 auto;min-width:0;margin:0;display:flex;align-items:baseline;gap:8px;white-space:nowrap;font-size:15px;letter-spacing:-.005em;overflow:hidden}
+.rb-lab .rl-y,.rb-lab .rl-c{font-family:var(--mono);font-weight:400;font-size:13px;letter-spacing:.01em}
+.rb-lab .rl-c,.rb-lab .sep{color:var(--mute)}
+.rb-idle{display:none;font-family:var(--mono);font-size:13px;color:var(--mute)}
+.house .rb-lab>*{display:none}.house .rb-lab>.rb-idle{display:inline}
+.rb-lime{flex:none;display:inline-flex;align-items:center;gap:10px;min-height:44px;font-size:15px;visibility:hidden;opacity:0;transform:translateY(4px);transition:opacity .25s,transform .3s,visibility 0s .25s}
+.pal-on .rb-lime{visibility:visible;opacity:1;transform:none;transition:opacity .25s,transform .3s}
+.rb-lime .sq{width:12px;height:12px;background:#C8FF00;box-shadow:0 0 0 1px color-mix(in srgb,var(--paper) 30%,transparent)}
+.rb-steps{flex:none;display:flex;gap:8px}
 .rl-step{width:44px;height:44px;display:grid;place-items:center;font-size:16px;border:1px solid var(--rule);transition:background-color .2s,color .2s}
-.rl-step:hover{background:var(--paper);color:var(--bg)}
+@media(hover:hover){.rl-step:hover{background:var(--paper);color:var(--bg)}}
 .rl-step:active{transform:translateY(1px)}
-.rl-lab{display:flex;gap:10px;align-items:baseline;white-space:nowrap;font-size:15px}
-.rl-y,.rl-c{font-family:var(--mono);font-weight:400;font-size:13px;letter-spacing:.01em}
-.rl-c{color:var(--mute)}
 
 /* name and text */
-.body{flex:1 0 auto;display:flex;flex-direction:column;padding-top:var(--top,clamp(48px,9vh,112px))}
+.body{flex:1 0 auto;display:flex;flex-direction:column;padding-top:var(--top,clamp(48px,9vh,112px));transition:padding-top .45s cubic-bezier(.2,.8,.2,1)}
+.rl-on .body{padding-top:16px}
 .nz{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gut)}
 .nm{grid-column:1/-1;grid-row:1;margin:0;color:var(--name,inherit);transition:color .5s ease;font-weight:400;letter-spacing:-.06em;line-height:.9;font-size:var(--ns);padding-bottom:var(--npb,48px)}
 .nb{display:block;cursor:pointer;border-radius:2px}
@@ -160,11 +174,19 @@ button:hover .u,button:focus-visible .u{background-size:100% 1px}
   .bar{font-size:14px;display:flex;align-items:center;gap:8px}
   .c-grid .gt{display:none}
   .c-pal{margin-left:auto}
-  .rl{position:absolute;left:0;right:0;top:50%;margin-top:-22px}
-  .rl-on .c-grid{visibility:hidden}
-  .rl-row{gap:2px}.rl-row i{border-radius:3px}
-  .rl-cap .rl-step:first-child{grid-column:1/2}.rl-cap .rl-lab{grid-column:2/4;justify-self:center}.rl-cap .rl-step:last-child{grid-column:4/5}
-  .rl-lab{font-size:14px;gap:8px}
+  .rb-title{display:none;flex:1 1 auto;min-width:0;font-size:10.5px;letter-spacing:-.03em;text-align:center}
+  .rl-on .rb-title{display:block}
+  .c-grid .gt{display:inline}.rl-on .c-grid .gt{display:none} /* the label shows while the panel is closed; open, the row belongs to the collection title */
+  .rb-x{display:none}.rl-on .rb-x{display:block}
+  .rl-on .c-pal{display:none}
+  .rb-x{margin-right:-12px}
+  .rb-win{overflow-x:clip;overflow-y:visible;margin:8px calc(-1 * var(--ml)) 0}
+  .rb-cap{flex-wrap:wrap;gap:0 8px;height:auto}
+  .rb-lab{order:2;flex:1 1 0;justify-content:center;font-size:14px;height:44px;align-items:center}
+  .rb-steps{display:contents}
+  .rb-steps .rl-step:first-child{order:1}.rb-steps .rl-step:last-child{order:3}
+  .rb-lime{order:4;flex-basis:100%;justify-content:center;margin-top:4px}
+  .rb-lab .rl-y,.rb-lab .rl-c{font-size:12px}
   .body{padding-top:var(--top,max(64px,9vh))}
   .ft{grid-template-columns:1fr;margin-bottom:0}
   .v,.d{grid-column:1/-1;font-size:22px;line-height:28px}
@@ -182,16 +204,24 @@ html:not(.ready) .stage{opacity:0}
 <div class="pg">
 <header class="bar g12">
 <button type="button" class="c-grid" data-grid><span class="gi" aria-hidden="true"></span><span class="u gt">Hide the grid</span></button>
-<button type="button" class="c-pal" data-pal aria-expanded="false" aria-controls="ruler"><span class="dot" aria-hidden="true"></span><span class="pt"><span class="u pl">Feeling trendy?</span></span><span class="chev" aria-hidden="true"></span></button>
-<div class="rl" id="ruler" data-open="0">
-<div class="rl-track" role="slider" tabindex="-1" aria-label="Pantone Colour of the Year" aria-valuemin="0" aria-valuemax="30" aria-valuenow="30">
-<div class="rl-row"><i style="--c:#9BB7D4" data-i="0"></i><i style="--c:#C74375" data-i="1"></i><i style="--c:#BF1932" data-i="2"></i><i style="--c:#7BC4C4" data-i="3"></i><i style="--c:#E2583E" data-i="4"></i><i style="--c:#53B0AE" data-i="5"></i><i style="--c:#DECDBE" data-i="6"></i><i style="--c:#9B1B30" data-i="7"></i><i style="--c:#5A5B9F" data-i="8"></i><i style="--c:#F0C05A" data-i="9"></i><i style="--c:#45B5AA" data-i="10"></i><i style="--c:#D94F70" data-i="11"></i><i style="--c:#DD4124" data-i="12"></i><i style="--c:#009473" data-i="13"></i><i style="--c:#AD5E99" data-i="14"></i><i style="--c:#964F4C" data-i="15"></i><i style="--c:#93A9D1" data-i="16"></i><i style="--c:#F7CACA" data-i="17"></i><i style="--c:#88B04B" data-i="18"></i><i style="--c:#5F4B8B" data-i="19"></i><i style="--c:#FF6F61" data-i="20"></i><i style="--c:#0F4C81" data-i="21"></i><i style="--c:#939597" data-i="22"></i><i style="--c:#F5DF4D" data-i="23"></i><i style="--c:#6667AB" data-i="24"></i><i style="--c:#BB2649" data-i="25"></i><i style="--c:#FFBE98" data-i="26"></i><i style="--c:#A47864" data-i="27"></i><i style="--c:#F0EEE9" data-i="28"></i><i style="--c:#85CED1" data-i="29"></i><i style="--c:#C8FF00" data-i="30"></i></div>
+<button type="button" class="c-pal" data-pal aria-expanded="false" aria-controls="ribbon"><span class="dot" aria-hidden="true"></span><span class="pt"><span class="u pl">Feeling trendy?</span></span><span class="chev" aria-hidden="true"></span></button>
+<p class="rb-title" aria-hidden="true">Pantone’s Colors of the Year · 2000–2027</p>
+<button type="button" class="rb-x" data-rlx aria-label="Close Pantone colours" tabindex="-1"><i></i><i></i></button>
+</header>
+<div class="rb" id="ribbon" role="group" aria-label="Pantone’s Colors of the Year, 2000 to 2027">
+<p class="rb-title-m" aria-hidden="true">Pantone’s Colors of the Year · 2000–2027</p>
+<div class="rb-win">
+<div class="rl-track" role="slider" tabindex="-1" aria-label="Pantone Color of the Year" aria-valuemin="2000" aria-valuemax="2027" aria-valuenow="2027">
+<div class="rl-row"><i style="--c:#9BB7D4" data-i="0"></i><i style="--c:#C74375" data-i="1"></i><i style="--c:#BF1932" data-i="2"></i><i style="--c:#7BC4C4" data-i="3"></i><i style="--c:#E2583E" data-i="4"></i><i style="--c:#53B0AE" data-i="5"></i><i style="--c:#DECDBE" data-i="6"></i><i style="--c:#9B1B30" data-i="7"></i><i style="--c:#5A5B9F" data-i="8"></i><i style="--c:#F0C05A" data-i="9"></i><i style="--c:#45B5AA" data-i="10"></i><i style="--c:#D94F70" data-i="11"></i><i style="--c:#DD4124" data-i="12"></i><i style="--c:#009473" data-i="13"></i><i style="--c:#AD5E99" data-i="14"></i><i style="--c:#964F4C" data-i="15"></i><i style="--c:#93A9D1" data-i="16"></i><i style="--c:#F7CACA" data-i="17"></i><i style="--c:#88B04B" data-i="18"></i><i style="--c:#5F4B8B" data-i="19"></i><i style="--c:#FF6F61" data-i="20"></i><i style="--c:#0F4C81" data-i="21"></i><i style="--c:#939597" data-i="22"></i><i style="--c:#F5DF4D" data-i="23"></i><i style="--c:#6667AB" data-i="24"></i><i style="--c:#BB2649" data-i="25"></i><i style="--c:#FFBE98" data-i="26"></i><i style="--c:#A47864" data-i="27"></i><i style="--c:#F0EEE9" data-i="28"></i><i style="--c:#85CED1" data-i="29"></i></div>
 <div class="rl-lens" aria-hidden="true"><div class="rl-glass"></div></div>
 </div>
-<button type="button" class="rl-x" data-rlx aria-label="Close Pantone colours" tabindex="-1"><i></i><i></i></button>
 </div>
-</header>
-<div class="rl-cap" aria-live="polite"><button type="button" class="rl-step" data-step="-1" aria-label="Previous colour" tabindex="-1">←</button><span class="rl-lab"><b class="rl-y"></b><span class="rl-n"></span><b class="rl-c"></b></span><button type="button" class="rl-step" data-step="1" aria-label="Next colour" tabindex="-1">→</button></div>
+<div class="rb-cap">
+<p class="rb-lab" aria-live="polite"><b class="rl-y"></b><span class="sep">·</span><span class="rl-n"></span><span class="sep">·</span><b class="rl-c"></b><span class="rb-idle">Go on, pick a year.</span></p>
+<button type="button" class="rb-lime" data-lime tabindex="-1"><span class="sq" aria-hidden="true"></span><span class="u">Back to my lime</span></button>
+<span class="rb-steps"><button type="button" class="rl-step" data-step="-1" aria-label="Previous colour" tabindex="-1">←</button><button type="button" class="rl-step" data-step="1" aria-label="Next colour" tabindex="-1">→</button></span>
+</div>
+</div>
 <div class="body">
 <div class="nz"><h1 class="nm"><button type="button" class="nb" data-face aria-pressed="false" aria-label="Roman Evangulov. Show photo"><span class="l1">Roman</span><span class="l2">Evangulov</span></button></h1><div class="ph ph-d" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><span class="hint">Psst, hover my name</span></div></div>
 <div class="ft g12"><p class="v">Product and design lead</p><p class="d">I’ve spent 10+ years launching MVPs, scaling products, and leading teams.</p></div>
@@ -204,8 +234,8 @@ html:not(.ready) .stage{opacity:0}
 </section></main><script>
 function evgInit(RULER,OPT){OPT=OPT||{};
   var R=document.documentElement, stage=document.querySelector('.stage'), A=document.querySelector('.ly-a'), B=document.querySelector('.ly-b'), edge=document.querySelector('.edge'),
-      rul=document.getElementById('ruler'), track=rul.querySelector('.rl-track'), lens=rul.querySelector('.rl-lens'), cap=A.querySelector('.rl-cap'), pal=A.querySelector('[data-pal]');
-  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||!!OPT.still, N=RULER.length, LIME=N-1;
+      track=A.querySelector('.rl-track'), pal=A.querySelector('[data-pal]');
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches||!!OPT.still, N=RULER.length;
   var ls=OPT.still?{get:function(){return null},set:function(){}}:{get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
   function cssN(n){return parseFloat(getComputedStyle(R).getPropertyValue(n))||0}
   var phone=function(){return innerWidth<=760};
@@ -222,12 +252,11 @@ function evgInit(RULER,OPT){OPT=OPT||{};
   function hexA(h,a){var c=rgb(h);return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')'}
   var curBg='#0A0A0A';function curFg(){return curBg===undefined||lum(curBg)<.4?'#F2F2EC':'#0A0A0A'}
   // the name takes the colour of the year; the page ground goes dark or light, whichever keeps the name readable
-  function theme(i){if(i===LIME)return {bg:'#0A0A0A',fg:'#F2F2EC',name:'#F2F2EC'};
+  function theme(i){if(i===-1)return {bg:'#0A0A0A',fg:'#F2F2EC',name:'#F2F2EC'};
     var h=RULER[i].h,dark=tint('#0A0A0A',h,.08),light=tint('#F7F7F2',h,.1),bg=ratio(h,dark)>=ratio(h,light)?dark:light;
     if(ratio(h,bg)<4.5)bg=bg===dark?tint('#000000',h,.04):tint('#FFFFFF',h,.05); // push the ground further for mid tones
     return {bg:bg,fg:lum(bg)<.4?'#F2F2EC':'#0A0A0A',name:h}}
-  var rowPills=[].slice.call(rul.querySelectorAll('.rl-row i'));
-  rowPills.forEach(function(p){var h=RULER[+p.dataset.i].h;if(ratio(h,'#0A0A0A')<2.2)p.classList.add('dk')});
+  var rowPills=[].slice.call(track.querySelectorAll('.rl-row i'));
 
   // ---- name fitted to the grid: eight columns on a laptop, four on a phone (starting near 77 px at 390)
   var cv=document.createElement('canvas').getContext('2d');
@@ -267,87 +296,129 @@ function evgInit(RULER,OPT){OPT=OPT||{};
   setGrid(ls.get('grid')!=='0');
   A.querySelector('[data-grid]').addEventListener('click',function(){setGrid(R.classList.contains('grid-off'))});
 
-  // ---- Pantone
-  var shown=LIME;
-  function label(i){if(i===LIME)return 'Feeling trendy?';var c=RULER[i];return c.n+', '+c.y}
-  function palAria(i){pal.setAttribute('aria-label',i===LIME?'Feeling trendy? Try the Pantone colours of the year':label(i)+'. Change the Pantone colour')}
+  // ---- Pantone: an archive of the Colors of the Year; the house lime is the site's own theme, kept apart
+  var HOUSE=-1,shown=HOUSE,park=N-1,rb=document.getElementById('ribbon'),win=rb.querySelector('.rb-win'),cap=rb.querySelector('.rb-cap'),limeBtn=rb.querySelector('[data-lime]'),xBtn=A.querySelector('[data-rlx]'),title=A.querySelector('.rb-title');
+  function label(i){if(i===HOUSE)return 'Feeling trendy?';var c=RULER[i];return c.n+', '+c.y}
+  function palAria(i){pal.setAttribute('aria-label',i===HOUSE?'Feeling trendy? Try Pantone’s Colors of the Year':label(i)+'. Change the Pantone colour')}
   var bgT=0;
-  function apply(i){var c=RULER[i];shown=i;clearTimeout(bgT);bgT=setTimeout(function(){if(mapEl&&R.classList.contains('rl-on'))placeLens()},560);
-    R.style.setProperty('--cur',c.h);R.style.setProperty('--con',onColour(c.h));
-    var th=theme(i);R.style.setProperty('--bg',th.bg);R.style.setProperty('--paper',th.fg);R.style.setProperty('--name',th.name);curBg=th.bg;rowPills.forEach(function(p){p.classList.toggle('dk',ratio(RULER[+p.dataset.i].h,th.bg)<2.2)});R.classList.toggle('pal-on',i!==LIME);
-    R.style.setProperty('--tint',lum(c.h)>.35?.5:.3);
-    track.setAttribute('aria-valuenow',i);track.setAttribute('aria-valuetext',i===LIME?'House lime':c.n+', '+c.y+', Pantone '+c.c);
-    cap.querySelector('.rl-y').textContent=i===LIME?'House':c.y;cap.querySelector('.rl-n').textContent=c.n;cap.querySelector('.rl-c').textContent=i===LIME?'#C8FF00':c.c;
+  function apply(i){shown=i;clearTimeout(bgT);bgT=setTimeout(function(){if(mapEl&&R.classList.contains('rl-on'))placeLens()},560);
+    var h=i===HOUSE?'#C8FF00':RULER[i].h;
+    R.style.setProperty('--cur',h);R.style.setProperty('--con',onColour(h));
+    var th=theme(i);R.style.setProperty('--bg',th.bg);R.style.setProperty('--paper',th.fg);R.style.setProperty('--name',th.name);curBg=th.bg;
+    rowPills.forEach(function(p){p.classList.toggle('dk',ratio(RULER[+p.dataset.i].h,th.bg)<2.2)});
+    R.classList.toggle('pal-on',i!==HOUSE);R.classList.toggle('house',i===HOUSE);
+    R.style.setProperty('--tint',lum(h)>.35?.5:.3);
+    if(i!==HOUSE){park=i;var c=RULER[i];
+      track.setAttribute('aria-valuenow',c.y);track.setAttribute('aria-valuetext',c.y+', '+c.n+', Pantone '+c.c);
+      cap.querySelector('.rl-y').textContent=c.y;cap.querySelector('.rl-n').textContent=c.n;cap.querySelector('.rl-c').textContent=c.c}
+    else{track.setAttribute('aria-valuetext','House lime is on. Use the arrows to try a Pantone colour')}
+    limeBtn.tabIndex=(i!==HOUSE&&R.classList.contains('rl-on'))?0:-1;
     palAria(i);var t=pal.querySelector('.pl'),L=label(i);if(t.textContent!==L){t.textContent=L;if(!reduce){pal.classList.remove('roll');void pal.offsetWidth;pal.classList.add('roll')}}}
-  function keep(i){i=Math.max(0,Math.min(N-1,i));if(i===shown)return;ls.set('coty3',String(i));apply(i)}
-  var s0=parseInt(ls.get('coty3')||String(LIME),10);apply(isNaN(s0)||s0<0||s0>=N?LIME:s0);
+  function keep(i){i=Math.max(0,Math.min(N-1,i));if(i===shown)return;ls.set('coty4',String(i));apply(i)}
+  function house(){if(shown===HOUSE)return;ls.set('coty4','-1');apply(HOUSE)}
+  var s0=parseInt(ls.get('coty4')||'-1',10);apply(isNaN(s0)||s0<-1||s0>=N?HOUSE:s0);
 
-  // lens optics: a displacement map that keeps the middle still and bends the rim outward, so swatch edges curve near the glass edge
-  // glass optics come from the liquid-glass engine (gentpan/liquidglass, MIT): refraction at the rim, flat centre, light rim and a faint colour fringe
-  // the lens is painted on a canvas column by column: flat 1.36x in the middle, squeezed toward the rim so the
-  // neighbours bend in both directions. No SVG filters, so Chrome, Safari and Firefox draw exactly the same thing
+  // the glass is painted on a canvas column by column: flat 1.36x in the middle, squeezed toward the rim so the
+  // neighbours bend in both directions. No SVG filters, so Chrome, Safari and Firefox draw the same thing
   var mapEl=true,glassEl=A.querySelector('.rl-glass'),lc=document.createElement('canvas'),lctx=lc.getContext('2d'),src=document.createElement('canvas'),sctx=src.getContext('2d'),srcKey='';
   glassEl.appendChild(lc);
   function sstep(a,b,t){t=Math.max(0,Math.min(1,(t-a)/(b-a)));return t*t*(3-2*t)}
   function rr(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
-  var LH=36,SS=4; // lens height; source drawn at 4x so the magnified middle stays crisp
-  function paintSource(W){var bg=curBg,key=W+bg+phone();if(key===srcKey)return;srcKey=key;
-    src.width=Math.ceil(W*SS);src.height=LH*SS;sctx.setTransform(SS,0,0,SS,0,0);sctx.fillStyle=bg;sctx.fillRect(0,0,W,LH);
-    var gap=phone()?2:3,pw=(W-gap*(N-1))/N,ph=20,y=(LH-ph)/2,rad=phone()?3:4;
-    for(var k=0;k<N;k++){var h=RULER[k].h;sctx.fillStyle=h;rr(sctx,k*(pw+gap),y,pw,ph,rad);sctx.fill();
-      if(ratio(h,curBg)<2.2){sctx.strokeStyle=hexA(curFg(),.34);sctx.lineWidth=1;rr(sctx,k*(pw+gap)+.5,y+.5,pw-1,ph-1,rad);sctx.stroke()}}}
-  function optics(w,x,mag){var g=geo(),dpr=Math.min(3,window.devicePixelRatio||1),cw=Math.round(w*dpr),chh=Math.round(LH*dpr);
+  var SS=4; // the row is drawn at 4x so the magnified middle stays crisp
+  function LH(){return cssN('--lh')}
+  function paintSource(W){var lh=LH(),sw=cssN('--sw'),gap=cssN('--sg'),bg=curBg,key=[W,bg,lh,sw,gap].join();if(key===srcKey)return;srcKey=key;
+    src.width=Math.ceil(W*SS);src.height=Math.ceil(lh*SS);sctx.setTransform(SS,0,0,SS,0,0);sctx.fillStyle=bg;sctx.fillRect(0,0,W,lh);
+    var pw=sw,y=(lh-sw)/2,rad=cssN('--sr'),P=PAD();
+    for(var k=0;k<N;k++){var h=RULER[k].h,x0=P+k*(pw+gap);sctx.fillStyle=h;rr(sctx,x0,y,pw,sw,rad);sctx.fill();
+      if(ratio(h,curBg)<2.2){sctx.strokeStyle=hexA(curFg(),.34);sctx.lineWidth=1;rr(sctx,x0+.5,y+.5,pw-1,sw-1,rad);sctx.stroke()}}}
+  function optics(w,x,mag){var g=geo(),lh=LH(),dpr=Math.min(3,window.devicePixelRatio||1),cw=Math.round(w*dpr),chh=Math.round(lh*dpr);
     paintSource(g.W);
-    if(lc.width!==cw||lc.height!==chh){lc.width=cw;lc.height=chh;lc.style.width=w+'px';lc.style.height=LH+'px'}
+    if(lc.width!==cw||lc.height!==chh){lc.width=cw;lc.height=chh;lc.style.width=w+'px';lc.style.height=lh+'px'}
     lctx.fillStyle=curBg;lctx.fillRect(0,0,cw,chh);
-    var axis=lx-x,half=w/2,step=1/dpr,cols=[],t,m;
-    // source position for each column: integral of 1/magnification outward from the optical axis
+    var axis=lx-x,half=w/2,step=1/dpr,t;
     function mAt(t){var e=Math.abs((t-half)/half);return mag*(1-.55*sstep(.42,1,e))}
     var n=cw,pos=new Float32Array(n+1),ai=Math.max(0,Math.min(n,Math.round(axis*dpr)));pos[ai]=lx;
     for(var c=ai;c<n;c++){t=(c+.5)*step;pos[c+1]=pos[c]+step/mAt(t)}
     for(c=ai;c>0;c--){t=(c-.5)*step;pos[c-1]=pos[c]-step/mAt(t)}
     for(c=0;c<n;c++){t=(c+.5)*step;var e=Math.abs((t-half)/half),my=mag*(1-.32*sstep(.25,1,e)),s0=pos[c],s1=pos[c+1];
-      var sh=LH/my,sy=(LH-sh)/2;
+      var sh=lh/my,sy=(lh-sh)/2;
       if(s1<=0||s0>=g.W)continue;
       lctx.drawImage(src,Math.max(0,s0*SS),sy*SS,Math.max(.5,(s1-s0)*SS),sh*SS,c,0,1,chh)}}
-  var lx=0,grabbing=false,snapT=0;
+
+  // ---- ribbon geometry: full grid width on a laptop; on a phone about eleven swatches are in view and the rest pan
+  var lx=0,grabbing=false,snapT=0,off=0,offT=0;
+  function VW(){return win.clientWidth}
+  var PITCH_M=37; // phone: 34 px squares + 3 px gap, about nine and a half in view so the cut one hints at more
+  // on a phone the track gets a little run-out at both ends so the glass can sit centred on the first and last year
+  function PAD(){return phone()?cssN('--ml'):0} // the ribbon runs to the screen edges; its ends line up with the grid margins
+  function TW(){return phone()?N*PITCH_M-3+2*PAD():VW()}
+  function GAP(){return phone()?3:4}
+  function SW(){return phone()?PITCH_M-3:(VW()-4*(N-1))/N}
+  // square swatches that fill the grid width; lens, row and panel heights follow the swatch size
+  function sizes(){var gap=GAP(),sw=SW(),lh=Math.round(sw*1.36+4),rowh=lh+10;
+    R.style.setProperty('--sg',gap+'px');R.style.setProperty('--sw',sw+'px');R.style.setProperty('--sr',Math.round(sw*.15)+'px');
+    R.style.setProperty('--lh',lh+'px');R.style.setProperty('--rowh',rowh+'px');R.style.setProperty('--rbh',(8+rowh+8+44+(phone()?48:0))+'px');R.style.setProperty('--tw',TW()+'px');R.style.setProperty('--pad',PAD()+'px')}
+  function maxOff(){return Math.max(0,TW()-VW())}
   function geo(){var r=track.getBoundingClientRect();return {W:r.width,L:r.left,cw:r.width/N}}
-  function centerOf(i){var g=geo();return (i+.5)*g.cw}
-  function lensW(){var g=geo();return Math.max(phone()?44:60,Math.min(84,g.cw*2.4))}
-  function placeLens(snap){var g=geo(),w=lensW(),mag=1.36;
-    R.style.setProperty('--lw',w+'px');R.style.setProperty('--tw',g.W+'px');R.style.setProperty('--mag',mag);
-    var x=Math.max(-w/2+6,Math.min(g.W-w/2-6,lx-w/2));
+  function centerOf(i){return PAD()+i*(SW()+GAP())+SW()/2}
+  function lensW(){var cw=phone()?PITCH_M:VW()/N;return Math.round(Math.max(phone()?64:72,Math.min(112,cw*2.3)))}
+  function setOff(o){off=Math.max(0,Math.min(maxOff(),o));R.style.setProperty('--off',off+'px');
+    win.classList.toggle('more-l',off>1);win.classList.toggle('more-r',off<maxOff()-1)}
+  function offTo(o,animate){cancelAnimationFrame(offT);o=Math.max(0,Math.min(maxOff(),o));
+    if(!animate||reduce){setOff(o);return}
+    var o0=off,t0=performance.now(),D=320;(function f(t){var p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);setOff(o0+(o-o0)*e);if(p<1)offT=requestAnimationFrame(f)})(t0)}
+  // keep a swatch comfortably inside the visible window; a pick outside it brings the ribbon along
+  function reveal(i,animate,centre){if(!maxOff())return;var c=centerOf(i),m=lensW()/2+20,v=VW();
+    if(centre){offTo(c-v/2,animate);return}
+    m=Math.min(m,v/2);if(c-off<m)offTo(c-m,animate);else if(c-off>v-m)offTo(c-(v-m),animate)}
+  function placeLens(){sizes();var w=lensW(),mag=1.36;
+    R.style.setProperty('--lw',w+'px');R.style.setProperty('--tw',TW()+'px');
+    var x=lx-w/2; // centred on the swatch even at the ends: margin on a laptop, run-out on a phone
     R.style.setProperty('--lx',x+'px');optics(w,x,mag)}
   function lensTo(x,animate){cancelAnimationFrame(snapT);
     if(!animate||reduce){lx=x;placeLens();return}
     var x0=lx,t0=performance.now(),D=140;(function f(t){var p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);lx=x0+(x-x0)*e;placeLens();if(p<1)snapT=requestAnimationFrame(f)})(t0)}
-  var inPanel=[track,rul.querySelector('[data-rlx]')].concat([].slice.call(cap.querySelectorAll('button')));
-  function openRuler(o){var was=R.classList.contains('rl-on');R.classList.toggle('rl-on',o);if(open&&!drag)go(openY());rul.dataset.open=o?'1':'0';pal.setAttribute('aria-expanded',String(o));
-    inPanel.forEach(function(el){el.tabIndex=o?0:-1});pal.tabIndex=o?-1:0;
-    if(o){rowPills.forEach(function(p){p.style.setProperty('--o',Math.abs(+p.dataset.i-shown))});lensTo(centerOf(shown),false);if(!OPT.still)track.focus({preventScroll:true})}
+  function goTo(i,animate){keep(i);lensTo(centerOf(i),animate);reveal(i,animate)}
+  var inPanel=[track,xBtn].concat([].slice.call(cap.querySelectorAll('[data-step]')));
+  function openRuler(o){var was=R.classList.contains('rl-on');R.classList.toggle('rl-on',o);if(open&&!drag)go(openY());pal.setAttribute('aria-expanded',String(o));
+    inPanel.forEach(function(el){el.tabIndex=o?0:-1});limeBtn.tabIndex=(o&&shown!==HOUSE)?0:-1;pal.tabIndex=o?-1:0;
+    if(o){var at=shown===HOUSE?park:shown;rowPills.forEach(function(p){p.style.setProperty('--o',Math.abs(+p.dataset.i-at))});
+      R.style.setProperty('--tw',TW()+'px');reveal(at,false,true);lensTo(centerOf(at),false);if(!OPT.still)track.focus({preventScroll:true})}
     else if(was&&!OPT.still)pal.focus({preventScroll:true})}
-  rul.hidden=false;
   pal.addEventListener('click',function(e){e.stopPropagation();openRuler(true)});
-  rul.querySelector('[data-rlx]').addEventListener('click',function(){openRuler(false)});
-  cap.querySelectorAll('[data-step]').forEach(function(b){b.addEventListener('click',function(){keep(shown+(+b.dataset.step));lensTo(centerOf(shown),true)})});
-  function idxAt(x){var g=geo();return Math.max(0,Math.min(N-1,Math.floor((x-g.L)/g.W*N)))}
-  var scrub=null;
-  track.addEventListener('pointerdown',function(e){scrub=e.pointerId;track.setPointerCapture(e.pointerId);grabbing=true;R.classList.add('grab');var g=geo();lensTo(Math.max(0,Math.min(g.W,e.clientX-g.L)),false);keep(idxAt(e.clientX))});
-  track.addEventListener('pointermove',function(e){if(scrub!==e.pointerId)return;var g=geo();lensTo(Math.max(0,Math.min(g.W,e.clientX-g.L)),false);keep(idxAt(e.clientX))});
-  function endScrub(e){if(scrub!==e.pointerId)return;scrub=null;grabbing=false;R.classList.remove('grab');lensTo(centerOf(shown),true)}
-  track.addEventListener('pointerup',endScrub);track.addEventListener('pointercancel',endScrub);
+  xBtn.addEventListener('click',function(){openRuler(false)});
+  limeBtn.addEventListener('click',function(){house();placeLens();track.focus({preventScroll:true})});
+  // from the house theme the first step tries the colour already under the glass
+  function step(d){goTo(shown===HOUSE?park:shown+d,true)}
+  cap.querySelectorAll('[data-step]').forEach(function(b){b.addEventListener('click',function(){step(+b.dataset.step)})});
+  function idxAt(cx){var g=geo();return Math.max(0,Math.min(N-1,Math.floor((cx-g.L-PAD()+GAP()/2)/(SW()+GAP()))))}
+  function clampX(tx){return Math.max(centerOf(0),Math.min(centerOf(N-1),tx))}
+  // pointer: on a laptop the whole ribbon scrubs; on a phone dragging the glass scrubs, dragging elsewhere pans, a tap picks
+  var ptr=null;
+  track.addEventListener('pointerdown',function(e){var g=geo(),tx=e.clientX-g.L,onLens=Math.abs(tx-lx)<lensW()/2+10;
+    ptr={id:e.pointerId,x0:e.clientX,o0:off,mode:(!phone()||onLens)?'scrub':'wait'};track.setPointerCapture(e.pointerId);
+    if(ptr.mode==='scrub'){grabbing=true;R.classList.add('grab');lensTo(clampX(tx),false);keep(idxAt(e.clientX))}});
+  track.addEventListener('pointermove',function(e){if(!ptr||ptr.id!==e.pointerId)return;var g=geo();
+    if(ptr.mode==='wait'&&Math.abs(e.clientX-ptr.x0)>6)ptr.mode='pan';
+    if(ptr.mode==='pan'){cancelAnimationFrame(offT);setOff(ptr.o0-(e.clientX-ptr.x0));return}
+    if(ptr.mode==='scrub'){lensTo(clampX(e.clientX-g.L),false);keep(idxAt(e.clientX));reveal(shown,false)}});
+  function endPtr(e){if(!ptr||ptr.id!==e.pointerId)return;var p=ptr;ptr=null;grabbing=false;R.classList.remove('grab');
+    if(p.mode==='wait'){goTo(idxAt(e.clientX),true);return}
+    if(p.mode==='scrub'){lensTo(centerOf(shown),true);reveal(shown,true)}}
+  track.addEventListener('pointerup',endPtr);track.addEventListener('pointercancel',endPtr);
   track.addEventListener('keydown',function(e){var d={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];
-    if(d){e.preventDefault();keep(shown+d);lensTo(centerOf(shown),true)}
-    if(e.key==='Home'){e.preventDefault();keep(0);lensTo(centerOf(0),true)}if(e.key==='End'){e.preventDefault();keep(LIME);lensTo(centerOf(LIME),true)}
+    if(d){e.preventDefault();step(d)}
+    if(e.key==='Home'){e.preventDefault();goTo(0,true)}if(e.key==='End'){e.preventDefault();goTo(N-1,true)}
     if(e.key==='Enter'){e.preventDefault();openRuler(false)}});
-  document.addEventListener('pointerdown',function(e){if(R.classList.contains('rl-on')&&!rul.contains(e.target)&&!cap.contains(e.target)&&!(e.target.closest&&e.target.closest('[data-pal]')))openRuler(false)},true);
-  addEventListener('resize',function(){pal.querySelector('.pl').textContent=label(shown)});
+  var bar=A.querySelector('.bar');
+  document.addEventListener('pointerdown',function(e){if(R.classList.contains('rl-on')&&!rb.contains(e.target)&&!bar.contains(e.target))openRuler(false)},true);
+  addEventListener('resize',function(){pal.querySelector('.pl').textContent=label(shown);if(R.classList.contains('rl-on')){R.style.setProperty('--tw',TW()+'px');setOff(off);lensTo(centerOf(shown===HOUSE?park:shown),false)}});
 
   // ---- the blind
   var y=0,v=0,target=0,raf=0,open=false,drag=null,touched=false,fixedF=null;
   function H(){return stage.getBoundingClientRect().height}
   function closedY(){return H()-edge.offsetHeight}
-  function openY(){return Math.max(cssN('--bar')+(R.classList.contains('rl-on')?cap.offsetHeight+16:0),H()-B.querySelector('.big').offsetHeight)} // the curtain steps down so the colour caption never sits on its handle
+  function openY(){return Math.max(cssN('--bar')+(R.classList.contains('rl-on')?cssN('--rbh'):0),H()-B.querySelector('.big').offsetHeight)} // the curtain steps down so the colour caption never sits on its handle
   function paint(){var cy=closedY(),oy=openY(),p=(cy-y)/(cy-oy);R.style.setProperty('--y',y+'px');R.style.setProperty('--co',String(Math.min(1,Math.max(0,(p-.01)*8))))}
   function loop(){var k=380,c=2*Math.sqrt(k)*.9,dt=1/120,moving=false;
     for(var i=0;i<2;i++){var a=-k*(y-target)-c*v;v+=a*dt;y+=v*dt}
@@ -360,7 +431,7 @@ function evgInit(RULER,OPT){OPT=OPT||{};
     requestAnimationFrame(function(){go(o?openY():closedY(),vel)});
     if(!keepFocus&&!OPT.still)edge.focus({preventScroll:true})}
   B.inert=true;B.setAttribute('aria-hidden','true');
-  A.addEventListener('click',function(e){if(open&&!(e.target.closest&&e.target.closest('.bar,.rl-cap')))setOpen(false)}); // a tap above the sheet closes it
+  A.addEventListener('click',function(e){if(open&&!(e.target.closest&&e.target.closest('.bar,.rb')))setOpen(false)}); // a tap above the sheet closes it
   y=closedY();target=y;paint();
   addEventListener('keydown',function(e){if(e.metaKey||e.ctrlKey||e.altKey)return;
     if(e.key==='Escape'){if(R.classList.contains('rl-on')){openRuler(false);return}if(open)setOpen(false)}
@@ -372,7 +443,7 @@ function evgInit(RULER,OPT){OPT=OPT||{};
   edge.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();setOpen(!open)}});
   function scrollable(){return A.scrollHeight>A.clientHeight+2}
   stage.addEventListener('pointerdown',function(e){
-    if(e.button>0||(e.target.closest&&e.target.closest('.bar,.rl-cap,[data-face]')))return;
+    if(e.button>0||(e.target.closest&&e.target.closest('.bar,.rb,[data-face]')))return;
     var onEdge=edge.contains(e.target),onB=open&&B.contains(e.target);
     if(!onEdge&&!onB&&!(e.pointerType!=='mouse'&&!open&&!scrollable()))return;
     drag={id:e.pointerId,y0:e.clientY,x0:e.clientX,s:y,moved:false,decided:onEdge,lt:performance.now(),ly:e.clientY,vy:0,link:e.target.closest('a')};
@@ -392,8 +463,8 @@ function evgInit(RULER,OPT){OPT=OPT||{};
   addEventListener('pointercancel',function(){if(drag){drag=null;R.classList.remove('dragging');setOpen(open)}});
   if(!reduce){var nudge=function(){if(touched||open||drag)return;go(closedY(),-480);setTimeout(nudge,5600)};setTimeout(nudge,2400)}
   ['pointerdown','keydown'].forEach(function(t){addEventListener(t,function(){touched=true},{once:true,capture:true})});
-  return {grid:setGrid,pick:function(i){keep(i)},ruler:function(o){openRuler(o)},lensAt:function(f){var g=geo();lensTo(g.W*f,false)},grab:function(o){R.classList.toggle('grab',o)},
+  return {grid:setGrid,pick:function(i){if(i<0)house();else keep(i)},ruler:function(o){openRuler(o)},lensAt:function(f){lensTo(TW()*f,false)},goTo:function(i){goTo(i,false)},grab:function(o){R.classList.toggle('grab',o)},
     open:function(o){setOpen(o,undefined,true);y=o?openY():closedY();target=y;paint()},at:function(f){fixedF=f;y=closedY()-(closedY()-openY())*f;target=y;paint()},face:face,
-    hoverRow:function(k){var r=B.querySelectorAll('.bl')[k];r&&r.classList.add('hv')},refit:fit,idx:function(n){for(var i=0;i<N;i++)if(RULER[i].n===n)return i;return LIME}};
+    hoverRow:function(k){var r=B.querySelectorAll('.bl')[k];r&&r.classList.add('hv')},refit:fit,idx:function(n){for(var i=0;i<N;i++)if(RULER[i].n===n)return i;return -1}};
 }
-var api=evgInit([{"y": 2000, "n": "Cerulean", "c": "15-4020", "h": "#9BB7D4"}, {"y": 2001, "n": "Fuchsia Rose", "c": "17-2031", "h": "#C74375"}, {"y": 2002, "n": "True Red", "c": "19-1664", "h": "#BF1932"}, {"y": 2003, "n": "Aqua Sky", "c": "14-4811", "h": "#7BC4C4"}, {"y": 2004, "n": "Tigerlily", "c": "17-1456", "h": "#E2583E"}, {"y": 2005, "n": "Blue Turquoise", "c": "15-5217", "h": "#53B0AE"}, {"y": 2006, "n": "Sand Dollar", "c": "13-1106", "h": "#DECDBE"}, {"y": 2007, "n": "Chili Pepper", "c": "19-1557", "h": "#9B1B30"}, {"y": 2008, "n": "Blue Iris", "c": "18-3943", "h": "#5A5B9F"}, {"y": 2009, "n": "Mimosa", "c": "14-0848", "h": "#F0C05A"}, {"y": 2010, "n": "Turquoise", "c": "15-5519", "h": "#45B5AA"}, {"y": 2011, "n": "Honeysuckle", "c": "18-2120", "h": "#D94F70"}, {"y": 2012, "n": "Tangerine Tango", "c": "17-1463", "h": "#DD4124"}, {"y": 2013, "n": "Emerald", "c": "17-5641", "h": "#009473"}, {"y": 2014, "n": "Radiant Orchid", "c": "18-3224", "h": "#AD5E99"}, {"y": 2015, "n": "Marsala", "c": "18-1438", "h": "#964F4C"}, {"y": 2016, "n": "Serenity", "c": "15-3919", "h": "#93A9D1"}, {"y": 2016, "n": "Rose Quartz", "c": "13-1520", "h": "#F7CACA"}, {"y": 2017, "n": "Greenery", "c": "15-0343", "h": "#88B04B"}, {"y": 2018, "n": "Ultra Violet", "c": "18-3838", "h": "#5F4B8B"}, {"y": 2019, "n": "Living Coral", "c": "16-1546", "h": "#FF6F61"}, {"y": 2020, "n": "Classic Blue", "c": "19-4052", "h": "#0F4C81"}, {"y": 2021, "n": "Ultimate Gray", "c": "17-5104", "h": "#939597"}, {"y": 2021, "n": "Illuminating", "c": "13-0647", "h": "#F5DF4D"}, {"y": 2022, "n": "Very Peri", "c": "17-3938", "h": "#6667AB"}, {"y": 2023, "n": "Viva Magenta", "c": "18-1750", "h": "#BB2649"}, {"y": 2024, "n": "Peach Fuzz", "c": "13-1023", "h": "#FFBE98"}, {"y": 2025, "n": "Mocha Mousse", "c": "17-1230", "h": "#A47864"}, {"y": 2026, "n": "Cloud Dancer", "c": "11-4201", "h": "#F0EEE9"}, {"y": 2027, "n": "Aqua Splash", "c": "14-4812", "h": "#85CED1"}, {"y": "House", "n": "House lime", "c": "C8FF00", "h": "#C8FF00"}],{still:false});</script></body></html>
+var api=evgInit([{"y": 2000, "n": "Cerulean", "c": "15-4020", "h": "#9BB7D4"}, {"y": 2001, "n": "Fuchsia Rose", "c": "17-2031", "h": "#C74375"}, {"y": 2002, "n": "True Red", "c": "19-1664", "h": "#BF1932"}, {"y": 2003, "n": "Aqua Sky", "c": "14-4811", "h": "#7BC4C4"}, {"y": 2004, "n": "Tigerlily", "c": "17-1456", "h": "#E2583E"}, {"y": 2005, "n": "Blue Turquoise", "c": "15-5217", "h": "#53B0AE"}, {"y": 2006, "n": "Sand Dollar", "c": "13-1106", "h": "#DECDBE"}, {"y": 2007, "n": "Chili Pepper", "c": "19-1557", "h": "#9B1B30"}, {"y": 2008, "n": "Blue Iris", "c": "18-3943", "h": "#5A5B9F"}, {"y": 2009, "n": "Mimosa", "c": "14-0848", "h": "#F0C05A"}, {"y": 2010, "n": "Turquoise", "c": "15-5519", "h": "#45B5AA"}, {"y": 2011, "n": "Honeysuckle", "c": "18-2120", "h": "#D94F70"}, {"y": 2012, "n": "Tangerine Tango", "c": "17-1463", "h": "#DD4124"}, {"y": 2013, "n": "Emerald", "c": "17-5641", "h": "#009473"}, {"y": 2014, "n": "Radiant Orchid", "c": "18-3224", "h": "#AD5E99"}, {"y": 2015, "n": "Marsala", "c": "18-1438", "h": "#964F4C"}, {"y": 2016, "n": "Serenity", "c": "15-3919", "h": "#93A9D1"}, {"y": 2016, "n": "Rose Quartz", "c": "13-1520", "h": "#F7CACA"}, {"y": 2017, "n": "Greenery", "c": "15-0343", "h": "#88B04B"}, {"y": 2018, "n": "Ultra Violet", "c": "18-3838", "h": "#5F4B8B"}, {"y": 2019, "n": "Living Coral", "c": "16-1546", "h": "#FF6F61"}, {"y": 2020, "n": "Classic Blue", "c": "19-4052", "h": "#0F4C81"}, {"y": 2021, "n": "Ultimate Gray", "c": "17-5104", "h": "#939597"}, {"y": 2021, "n": "Illuminating", "c": "13-0647", "h": "#F5DF4D"}, {"y": 2022, "n": "Very Peri", "c": "17-3938", "h": "#6667AB"}, {"y": 2023, "n": "Viva Magenta", "c": "18-1750", "h": "#BB2649"}, {"y": 2024, "n": "Peach Fuzz", "c": "13-1023", "h": "#FFBE98"}, {"y": 2025, "n": "Mocha Mousse", "c": "17-1230", "h": "#A47864"}, {"y": 2026, "n": "Cloud Dancer", "c": "11-4201", "h": "#F0EEE9"}, {"y": 2027, "n": "Aqua Splash", "c": "14-4812", "h": "#85CED1"}],{still:false});</script></body></html>
