@@ -33,7 +33,7 @@ a{color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}
 .stage{position:fixed;inset:0;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .ly{position:absolute;inset:0;transition:background-color .5s ease,color .5s ease}
-.ly-a{overflow-x:hidden;overflow-y:auto;scrollbar-width:none;background:var(--bg);color:var(--paper);--line:rgba(242,242,236,.09);--base:rgba(242,242,236,.035);--rule:rgba(242,242,236,.24);--mute:rgba(242,242,236,.62)}
+.ly-a{overflow-x:hidden;overflow-y:auto;scrollbar-width:none;background:var(--bg);color:var(--paper);--line:color-mix(in srgb,var(--paper) 9%,transparent);--base:color-mix(in srgb,var(--paper) 3.5%,transparent);--rule:color-mix(in srgb,var(--paper) 24%,transparent);--mute:color-mix(in srgb,var(--paper) 64%,transparent)}
 .ly-a::-webkit-scrollbar{display:none}
 .ly-b{overflow:hidden;background:var(--cur);color:var(--con);--line:color-mix(in srgb,var(--con) 13%,transparent);--base:color-mix(in srgb,var(--con) 5%,transparent);--rule:color-mix(in srgb,var(--con) 40%,transparent);clip-path:inset(var(--y,100vh) 0 0 0);will-change:clip-path;z-index:1}
 .ly-b .big{opacity:var(--co,1)}
@@ -57,7 +57,7 @@ button:hover .u,button:focus-visible .u{background-size:100% 1px}
 .gi{width:12px;height:12px;flex:none;background:linear-gradient(currentColor,currentColor) 50% 0/1px 100% no-repeat,linear-gradient(currentColor,currentColor) 0 50%/100% 1px no-repeat;border:1px solid currentColor;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
 .grid-off .gi{transform:rotate(45deg)}
 .c-pal{grid-column:4/13;display:inline-flex;align-items:center;gap:10px;justify-self:start;min-height:44px;transition:opacity .25s,transform .35s cubic-bezier(.2,.8,.2,1)}
-.dot{width:14px;height:14px;flex:none;border-radius:50%;background:var(--cur);box-shadow:0 0 0 1px rgba(242,242,236,.35);transition:background-color .5s}
+.dot{width:14px;height:14px;flex:none;border-radius:50%;background:var(--cur);box-shadow:0 0 0 1px color-mix(in srgb,var(--paper) 35%,transparent);transition:background-color .5s}
 .pt{display:block;overflow:hidden;height:20px}.pt .pl{display:block}
 .c-pal.roll .pl{animation:roll .4s cubic-bezier(.2,.8,.2,1)}
 @keyframes roll{0%{transform:translateY(100%);opacity:0}100%{transform:none;opacity:1}}
@@ -73,7 +73,7 @@ button:hover .u,button:focus-visible .u{background-size:100% 1px}
 .rl-track:focus-visible .rl-lens{outline:1.5px solid var(--paper);outline-offset:3px}
 .rl-row{position:absolute;left:0;right:0;top:50%;height:20px;margin-top:-10px;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px}
 .rl-row i{display:block;border-radius:4px;background:var(--c)}
-.rl-row i.dk{box-shadow:inset 0 0 0 1px rgba(242,242,236,.34)}
+.rl-row i.dk{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--paper) 34%,transparent)}
 .rl>.rl-track>.rl-row i{transform:scale(.3);opacity:0;transition:transform .45s cubic-bezier(.2,1,.3,1),opacity .2s;transition-delay:calc(var(--o,0) * 10ms)}
 .rl-on .rl>.rl-track>.rl-row i{transform:none;opacity:1}
 /* the lens: almost clear in the middle, a thin rim, a narrow highlight; the row inside is magnified and warped at the edge */
@@ -106,7 +106,7 @@ button:hover .u,button:focus-visible .u{background-size:100% 1px}
 /* name and text */
 .body{flex:1 0 auto;display:flex;flex-direction:column;padding-top:var(--top,clamp(48px,9vh,112px))}
 .nz{display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));column-gap:var(--gut)}
-.nm{grid-column:1/-1;grid-row:1;margin:0;font-weight:400;letter-spacing:-.06em;line-height:.9;font-size:var(--ns);padding-bottom:var(--npb,48px)}
+.nm{grid-column:1/-1;grid-row:1;margin:0;color:var(--name,inherit);transition:color .5s ease;font-weight:400;letter-spacing:-.06em;line-height:.9;font-size:var(--ns);padding-bottom:var(--npb,48px)}
 .nb{display:block;cursor:pointer;border-radius:2px}
 .nb:focus-visible{outline-offset:8px}
 .nm span{display:block;white-space:nowrap}
@@ -218,6 +218,14 @@ function evgInit(RULER,OPT){OPT=OPT||{};
   function ratio(a,b){var x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)}
   function onColour(h){var k=ratio(h,'#0A0A0A'),w=ratio(h,'#FFFFFF');return k>=w?'#0A0A0A':'#FFFFFF'}
   function mix(h,t){var a=rgb('#0A0A0A'),b=rgb(h);return '#'+a.map(function(v,i){return Math.round(v*(1-t)+b[i]*t).toString(16).padStart(2,'0')}).join('')}
+  function tint(base,h,t){var a=rgb(base),b=rgb(h);return '#'+a.map(function(v,i){return Math.round(v*(1-t)+b[i]*t).toString(16).padStart(2,'0')}).join('')}
+  function hexA(h,a){var c=rgb(h);return 'rgba('+c[0]+','+c[1]+','+c[2]+','+a+')'}
+  var curBg='#0A0A0A';function curFg(){return curBg===undefined||lum(curBg)<.4?'#F2F2EC':'#0A0A0A'}
+  // the name takes the colour of the year; the page ground goes dark or light, whichever keeps the name readable
+  function theme(i){if(i===LIME)return {bg:'#0A0A0A',fg:'#F2F2EC',name:'#F2F2EC'};
+    var h=RULER[i].h,dark=tint('#0A0A0A',h,.08),light=tint('#F7F7F2',h,.1),bg=ratio(h,dark)>=ratio(h,light)?dark:light;
+    if(ratio(h,bg)<4.5)bg=bg===dark?tint('#000000',h,.04):tint('#FFFFFF',h,.05); // push the ground further for mid tones
+    return {bg:bg,fg:lum(bg)<.4?'#F2F2EC':'#0A0A0A',name:h}}
   var rowPills=[].slice.call(rul.querySelectorAll('.rl-row i'));
   rowPills.forEach(function(p){var h=RULER[+p.dataset.i].h;if(ratio(h,'#0A0A0A')<2.2)p.classList.add('dk')});
 
@@ -266,8 +274,8 @@ function evgInit(RULER,OPT){OPT=OPT||{};
   var bgT=0;
   function apply(i){var c=RULER[i];shown=i;clearTimeout(bgT);bgT=setTimeout(function(){if(mapEl&&R.classList.contains('rl-on'))placeLens()},560);
     R.style.setProperty('--cur',c.h);R.style.setProperty('--con',onColour(c.h));
-    R.style.setProperty('--bg',i===LIME?'#0A0A0A':mix(c.h,.1));R.classList.toggle('pal-on',i!==LIME);
-    R.style.setProperty('--tint',lum(c.h)>.35?.5:.3);R.style.setProperty('--sh',lum(c.h)>.6?.25:.55);
+    var th=theme(i);R.style.setProperty('--bg',th.bg);R.style.setProperty('--paper',th.fg);R.style.setProperty('--name',th.name);curBg=th.bg;rowPills.forEach(function(p){p.classList.toggle('dk',ratio(RULER[+p.dataset.i].h,th.bg)<2.2)});R.classList.toggle('pal-on',i!==LIME);
+    R.style.setProperty('--tint',lum(c.h)>.35?.5:.3);
     track.setAttribute('aria-valuenow',i);track.setAttribute('aria-valuetext',i===LIME?'House lime':c.n+', '+c.y+', Pantone '+c.c);
     cap.querySelector('.rl-y').textContent=i===LIME?'House':c.y;cap.querySelector('.rl-n').textContent=c.n;cap.querySelector('.rl-c').textContent=i===LIME?'#C8FF00':c.c;
     palAria(i);var t=pal.querySelector('.pl'),L=label(i);if(t.textContent!==L){t.textContent=L;if(!reduce){pal.classList.remove('roll');void pal.offsetWidth;pal.classList.add('roll')}}}
@@ -283,15 +291,15 @@ function evgInit(RULER,OPT){OPT=OPT||{};
   function sstep(a,b,t){t=Math.max(0,Math.min(1,(t-a)/(b-a)));return t*t*(3-2*t)}
   function rr(c,x,y,w,h,r){r=Math.min(r,w/2,h/2);c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
   var LH=36,SS=4; // lens height; source drawn at 4x so the magnified middle stays crisp
-  function paintSource(W){var bg=getComputedStyle(A).backgroundColor,key=W+bg+phone();if(key===srcKey)return;srcKey=key;
+  function paintSource(W){var bg=curBg,key=W+bg+phone();if(key===srcKey)return;srcKey=key;
     src.width=Math.ceil(W*SS);src.height=LH*SS;sctx.setTransform(SS,0,0,SS,0,0);sctx.fillStyle=bg;sctx.fillRect(0,0,W,LH);
     var gap=phone()?2:3,pw=(W-gap*(N-1))/N,ph=20,y=(LH-ph)/2,rad=phone()?3:4;
     for(var k=0;k<N;k++){var h=RULER[k].h;sctx.fillStyle=h;rr(sctx,k*(pw+gap),y,pw,ph,rad);sctx.fill();
-      if(ratio(h,'#0A0A0A')<2.2){sctx.strokeStyle='rgba(242,242,236,.34)';sctx.lineWidth=1;rr(sctx,k*(pw+gap)+.5,y+.5,pw-1,ph-1,rad);sctx.stroke()}}}
+      if(ratio(h,curBg)<2.2){sctx.strokeStyle=hexA(curFg(),.34);sctx.lineWidth=1;rr(sctx,k*(pw+gap)+.5,y+.5,pw-1,ph-1,rad);sctx.stroke()}}}
   function optics(w,x,mag){var g=geo(),dpr=Math.min(3,window.devicePixelRatio||1),cw=Math.round(w*dpr),chh=Math.round(LH*dpr);
     paintSource(g.W);
     if(lc.width!==cw||lc.height!==chh){lc.width=cw;lc.height=chh;lc.style.width=w+'px';lc.style.height=LH+'px'}
-    lctx.fillStyle=getComputedStyle(A).backgroundColor;lctx.fillRect(0,0,cw,chh);
+    lctx.fillStyle=curBg;lctx.fillRect(0,0,cw,chh);
     var axis=lx-x,half=w/2,step=1/dpr,cols=[],t,m;
     // source position for each column: integral of 1/magnification outward from the optical axis
     function mAt(t){var e=Math.abs((t-half)/half);return mag*(1-.55*sstep(.42,1,e))}
