@@ -112,7 +112,7 @@ button:hover .u,button:focus-visible .u{background-size:100% 1px}
 .pal-on .rb-lime{visibility:visible;opacity:1;transform:none;transition:opacity .25s,transform .3s}
 .rb-lime .sq{width:12px;height:12px;background:#C8FF00;box-shadow:0 0 0 1px color-mix(in srgb,var(--paper) 30%,transparent)}
 .rb-steps{flex:none;display:flex;gap:8px}
-.rl-step{width:44px;height:44px;display:grid;place-items:center;font-size:16px;border:1px solid var(--rule);transition:background-color .2s,color .2s}
+.rl-step{box-sizing:border-box;width:44px;height:44px;display:grid;place-items:center;font-size:16px;border:1px solid var(--rule);transition:background-color .2s,color .2s}
 @media(hover:hover){.rl-step:hover{background:var(--paper);color:var(--bg)}}
 .rl-step:active{transform:translateY(1px)}
 
@@ -392,7 +392,7 @@ function evgInit(RULER,OPT){OPT=OPT||{};
   function lensTo(x,animate){cancelAnimationFrame(snapT);
     if(!animate||reduce){lx=x;placeLens();return}
     var x0=lx,t0=performance.now(),D=140;(function f(t){var p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);lx=x0+(x-x0)*e;placeLens();if(p<1)snapT=requestAnimationFrame(f)})(t0)}
-  function goTo(i,animate){keep(i);lensTo(centerOf(i),animate);reveal(i,animate)}
+  function goTo(i,animate){i=Math.max(0,Math.min(N-1,i));keep(i);lensTo(centerOf(i),animate);reveal(i,animate)} // arrows stop at the first and last year, like the pointer does
   var inPanel=[track,xBtn].concat([].slice.call(cap.querySelectorAll('[data-step]')));
   function openRuler(o){var was=R.classList.contains('rl-on');R.classList.toggle('rl-on',o);if(open&&!drag)go(openY());pal.setAttribute('aria-expanded',String(o));
     inPanel.forEach(function(el){el.tabIndex=o?0:-1});limeBtn.tabIndex=(o&&shown!==HOUSE)?0:-1;pal.tabIndex=o?-1:0;
