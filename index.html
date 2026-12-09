@@ -112,6 +112,7 @@ button:hover .u,button:focus-visible .u{background-size:100% 1px}
 .pal-on .rb-lime{visibility:visible;opacity:1;transform:none;transition:opacity .25s,transform .3s}
 .rb-lime .sq{width:12px;height:12px;background:#C8FF00;box-shadow:0 0 0 1px color-mix(in srgb,var(--paper) 30%,transparent)}
 .rb-steps{flex:none;display:flex;gap:8px}
+html.no-tr *,html.no-tr *::before,html.no-tr *::after{transition:none!important}
 .rl-step{box-sizing:border-box;width:44px;height:44px;display:grid;place-items:center;font-size:16px;border:1px solid var(--rule);transition:background-color .2s,color .2s}
 @media(hover:hover){.rl-step:hover{background:var(--paper);color:var(--bg)}}
 .rl-step:active{transform:translateY(1px)}
@@ -318,7 +319,10 @@ function evgInit(RULER,OPT){OPT=OPT||{};
   function apply(i){shown=i;clearTimeout(bgT);bgT=setTimeout(function(){if(mapEl&&R.classList.contains('rl-on'))placeLens()},560);
     var h=i===HOUSE?'#C8FF00':RULER[i].h;
     R.style.setProperty('--cur',h);R.style.setProperty('--con',onColour(h));
-    var th=theme(i);R.style.setProperty('--bg',th.bg);R.style.setProperty('--paper',th.fg);R.style.setProperty('--name',th.name);curBg=th.bg;
+    var th=theme(i);
+    // a dark page turning light (or back) swaps text and ground at once: no cross-fade, or both pass through the same grey and the text disappears
+    if((lum(th.bg)<.4)!==(lum(curBg)<.4)){R.classList.add('no-tr');cancelAnimationFrame(apply._f);apply._f=requestAnimationFrame(function(){apply._f=requestAnimationFrame(function(){R.classList.remove('no-tr')})})}
+    R.style.setProperty('--bg',th.bg);R.style.setProperty('--paper',th.fg);R.style.setProperty('--name',th.name);curBg=th.bg;
     rowPills.forEach(function(p){p.classList.toggle('dk',ratio(RULER[+p.dataset.i].h,th.bg)<2.2)});
     R.classList.toggle('pal-on',i!==HOUSE);R.classList.toggle('house',i===HOUSE);
     R.style.setProperty('--tint',lum(h)>.35?.5:.3);
