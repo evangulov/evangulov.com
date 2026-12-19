@@ -200,8 +200,9 @@ html:not(.ready) .stage{opacity:0}
 .stage{transition:opacity .4s ease}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0s!important;animation:none!important;transition-delay:0s!important}}
 
-.pf-ar{display:inline-block;font-style:normal;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-a:hover .pf-ar,a.hv .pf-ar{transform:translate(4px,-4px)}
+.pf-ar{display:inline-block;width:.75em;height:.75em;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.pf-bl:focus-visible .pf-ar{transform:translateY(-.12em)}
+@media(hover:hover){.pf-bl:hover .pf-ar{transform:translateY(-.12em)}}
 .pf-m{font-family:var(--mono);font-size:13px;letter-spacing:.01em;color:var(--mute)}
 .pf-b{grid-column:7/13;margin:-4px 0 0;font-size:32px;line-height:40px;letter-spacing:-.02em;color:var(--mute);max-width:19em;text-wrap:pretty}
 .pf-bl{color:var(--paper);white-space:nowrap}
@@ -236,6 +237,10 @@ a:hover .pf-ar,a.hv .pf-ar{transform:translate(4px,-4px)}
   .pair .c-pal,.nos{gap:7px}
   .pair .dot,.nd{width:12px;height:12px}
   .rl-on .pair{display:none}
+  @media(max-width:350px){
+    .bar .pair{font-size:12px;gap:10px}
+    .pair .c-pal,.pair .nos{gap:4px}
+  }
   .nos-w{position:static}
   .nos-m{position:fixed;left:0;right:0;top:var(--bar);width:auto;border-left:0;border-right:0}
 }
@@ -312,7 +317,7 @@ button.pf-bl{font:inherit;letter-spacing:inherit;line-height:inherit;background:
 </div>
 <div class="body">
 <div class="nz"><h1 class="nm"><button type="button" class="nb" data-face aria-pressed="false" aria-label="Roman Evangulov. Show photo"><span class="l1">Roman</span><span class="l2">Evangulov</span></button></h1><div class="ph ph-d" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><span class="hint">Psst, hover my name</span></div></div>
-<div class="ft g12"><p class="v">Product and design lead</p><p class="d">I’ve spent 10+ years launching MVPs, scaling products, and leading teams.</p><p class="pf-b">Portfolio? <button type="button" class="pf-bl" data-ask><span class="u">Just ask me</span><i class="pf-ar" aria-hidden="true">↗</i></button></p></div>
+<div class="ft g12"><p class="v">Product and design lead</p><p class="d">I’ve spent 10+ years launching MVPs, scaling products, and leading teams.</p><p class="pf-b">Portfolio? <button type="button" class="pf-bl" data-ask aria-controls="curtain" aria-label="Just ask me for my portfolio"><span class="u">Just ask me</span><svg class="pf-ar" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22V2M3 11l9-9 9 9"/></svg></button></p></div>
 <div class="ph ph-m" aria-hidden="true"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><span class="hint">Psst, tap my name</span></div>
 </div>
 </div>
